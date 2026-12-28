@@ -77,7 +77,12 @@ static struct usb_device_driver barkeep_cfgsel_driver = {
 
 static int __init barkeep_cfgsel_init(void)
 {
+	/* Some kernels supply the module owner via a wrapper macro. */
+#ifdef usb_register_device_driver
+	return usb_register_device_driver(&barkeep_cfgsel_driver);
+#else
 	return usb_register_device_driver(&barkeep_cfgsel_driver, THIS_MODULE);
+#endif
 }
 
 static void __exit barkeep_cfgsel_exit(void)

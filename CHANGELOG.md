@@ -1,5 +1,14 @@
 # Changelog
 
+## v0.1.1 — 2026-12-28
+
+- Fix a DKMS build failure that prevented the Touch Bar from starting after a kernel update. `barkeep-cfgsel` now supports both forms of `usb_register_device_driver`.
+- Align both DKMS package versions with the installer.
+
+Verified the module builds on `7.3.6-arch1-2` and `7.3.11-1-omarchy`. Both Barkeep services started on the Omarchy kernel.
+
+To upgrade, run `sudo ./install.sh` from the v0.1.1 source directory.
+
 ## v0.1.0 — 2026-08-18
 
 First release. The Apple **T1** Touch Bar works as a real display under Linux —
